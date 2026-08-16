@@ -7,7 +7,7 @@ function App() {
   const [expenses, setExpenses] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/expenses")
+    fetch(`${import.meta.env.VITE_API_URL}/api/expenses`)
       .then((response) => response.json())
       .then((data) => {
         setExpenses(data);
@@ -15,7 +15,7 @@ function App() {
   }, []);
 
   function handleAddExpense(expense) {
-    fetch("http://localhost:8080/api/expenses", {
+    fetch(`${import.meta.env.VITE_API_URL}/api/expenses`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
